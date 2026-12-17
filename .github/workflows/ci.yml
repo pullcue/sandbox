@@ -1,0 +1,17 @@
+# Checks on every PR and on main. Each job fails while its trigger file exists.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  required:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -f FAIL_REQUIRED ]; then echo "FAIL_REQUIRED is present"; exit 1; fi
+  optional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: if [ -f FAIL_OPTIONAL ]; then echo "FAIL_OPTIONAL is present"; exit 1; fi

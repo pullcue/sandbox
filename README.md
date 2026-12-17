@@ -13,3 +13,9 @@ To make a check fail, add one of these files in a PR:
 | `FAIL_AFTER_MERGE` | The `deploy` job of `post-merge`, which runs only on `main` | A workflow failing after the PR merges |
 
 Remove `FAIL_AFTER_MERGE` again in a later PR, or every later merge fails too.
+
+To approve a PR without a second person, run the `approve` workflow, which approves as `github-actions[bot]`:
+
+```
+gh workflow run approve.yml -R pullcue/sandbox -f pr=<number>
+```

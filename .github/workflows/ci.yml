@@ -8,10 +8,12 @@ jobs:
   required:
     runs-on: ubuntu-latest
     steps:
+      - run: sleep 5
       - uses: actions/checkout@v4
       - run: if [ -f FAIL_REQUIRED ]; then echo "FAIL_REQUIRED is present"; exit 1; fi
   optional:
     runs-on: ubuntu-latest
     steps:
+      - run: sleep 5
       - uses: actions/checkout@v4
       - run: if [ -f FAIL_OPTIONAL ]; then echo "FAIL_OPTIONAL is present"; exit 1; fi

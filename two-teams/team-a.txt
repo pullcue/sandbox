@@ -1,1 +1,1 @@
-Changed to see a ping on a new post.
+Changed to see the ping when another review is required.

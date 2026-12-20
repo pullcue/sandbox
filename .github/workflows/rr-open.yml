@@ -14,6 +14,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD: ${{ github.ref_name }}
         run: |
-          base=rr-base-multi
+          base=rr-base-reqteam
           n=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$HEAD" --json number --jq length)
           if [ "$n" = 0 ]; then gh pr create -R "$GITHUB_REPOSITORY" --head "$HEAD" --base "$base" --title "Review request test: $HEAD" --body "Throwaway test of review requests after a stale approval."; fi

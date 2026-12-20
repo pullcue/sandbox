@@ -1,1 +1,1 @@
-Changed to see the ping when another review is required.
+Changed to see whether the ping notifies.

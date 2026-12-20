@@ -1,0 +1,20 @@
+# Throwaway: opens a PR as github-actions[bot], so that a person here can approve it.
+name: rr-open
+on:
+  push:
+    branches: ['rr-head-*']
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.ref_name }}
+        run: |
+          base=rr-base-dismiss
+          case "$HEAD" in rr-head-keep*) base=rr-base-keep;; esac
+          n=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$HEAD" --json number --jq length)
+          if [ "$n" = 0 ]; then gh pr create -R "$GITHUB_REPOSITORY" --head "$HEAD" --base "$base" --title "Review request test: $HEAD" --body "Throwaway test of review requests after a stale approval."; fi

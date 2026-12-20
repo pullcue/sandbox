@@ -1,0 +1,19 @@
+# Throwaway: pushes to a test PR's branch as github-actions[bot].
+name: rr-push
+on:
+  push:
+    branches: ['rr-bot-*']
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: rr-head-botpush}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo two >> owned/rr-botpush.txt
+          git commit -am "Second push, made by the bot"
+          git push origin HEAD:rr-head-botpush

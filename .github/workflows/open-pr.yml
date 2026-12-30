@@ -1,0 +1,15 @@
+# Opens a pull request from this branch as github-actions[bot], for one test.
+name: open-pr
+on:
+  push:
+    branches: ['p11-*']
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr create --repo "$GITHUB_REPOSITORY" --draft --base p11base --head "$GITHUB_REF_NAME" --title "Team on a review, $GITHUB_REF_NAME" --body "A test of what GitHub says about a review. It is closed afterwards."
+        env:
+          GH_TOKEN: ${{ github.token }}

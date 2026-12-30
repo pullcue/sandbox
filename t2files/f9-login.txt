@@ -1,1 +1,2 @@
 Shorten the login page
+Remove the second logo
